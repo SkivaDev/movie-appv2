@@ -19,12 +19,16 @@ function TrailerModal(props) {
         language: `${t("lang.langAPITrailer")}`
       }
       const res = await tmdbApi.getVideos(item.id, {params});
-      const trailer = res.results.find(vid => 
-        vid.name.toLowerCase().includes("official trailer") 
-        || vid.name.toLowerCase().includes("tráiler oficial") 
-        || vid.name.toLowerCase().includes("trailer oficial"));
-      const key = trailer ? trailer.key : res.results[0].key;
-      setTrailerKey(key);
+      if (res && res.results && res.results.length > 0) {
+        const trailer = res.results.find(vid => 
+          vid.name.toLowerCase().includes("official trailer") 
+          || vid.name.toLowerCase().includes("tráiler oficial") 
+          || vid.name.toLowerCase().includes("trailer oficial"));
+        const key = trailer ? trailer.key : res.results[0].key;
+        setTrailerKey(key);
+      } else {
+        setTrailerKey(null);
+      }
     }
     getVideo();
   }, [item, t]);

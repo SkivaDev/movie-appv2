@@ -46,7 +46,7 @@ const MovieList = props => {
             setItems(response.results);
         }
         getList();
-    }, [t]);
+    }, [t, props.category, props.id]);
 
     return (
         <div className="movie-list">

@@ -77,7 +77,7 @@ const MovieDetailItem = props => {
   }
 
   ///
-  const genresArray = new Set(item.genres);
+  const genresArray = new Set(item.genres || []);
   ///
   const renderGenres = () => (
     item.genres.map((gen, i) => 
@@ -131,11 +131,9 @@ const MovieDetailItem = props => {
             </h5>
           </div>
           <div className="movieDetail__item__buttons">
-            <button className="playTrailer__button">
+            <button className="playTrailer__button" onClick={()=> props.setPlayTrailer(true)}>
               <BsFillPlayFill className='playTrailer__button__icon'/>
-              <p className='playTrailer__button__text' 
-                onClick={()=> props.setPlayTrailer(true)}
-              >
+              <p className='playTrailer__button__text'>
                 {`${t("lang.playTrailer")}`}
               </p>
             </button>

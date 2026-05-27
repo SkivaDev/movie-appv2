@@ -70,6 +70,7 @@ const HomeHeroItem = props => {
   const item = props.item;
 
   const background = apiConfig.originalImage(item.backdrop_path ? item.backdrop_path : item.poster_path);
+  const poster = apiConfig.w500Image(item.poster_path ? item.poster_path : item.backdrop_path);
 
   const link = '/popular/' + item.id;
 
@@ -101,11 +102,9 @@ const HomeHeroItem = props => {
             </p>
           </div>
           <div className="homeHero__item__buttons">
-            <button className="playTrailer__button">
+            <button className="playTrailer__button" onClick={()=> props.setPlayTrailer(true)}>
               <BsFillPlayFill className='playTrailer__button__icon'/>
-              <p className='playTrailer__button__text' 
-                onClick={()=> props.setPlayTrailer(true)}
-              >
+              <p className='playTrailer__button__text'>
                 {`${t("lang.playTrailer")}`}
               </p>
             </button>
@@ -118,7 +117,7 @@ const HomeHeroItem = props => {
           </div>
         </div>
         <div className='homeHero__item__content__poster'>
-          <img src={``} alt="" />
+          <img src={poster} alt="" />
         </div>
       </div>
     </div>

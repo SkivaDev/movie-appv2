@@ -51,7 +51,7 @@ function GenreFilter(props) {
       tag.classList.remove('highlight')
     })
 
-    if(selectedGenres !== 0) {
+    if(selectedGenres.length !== 0) {
       selectedGenres.forEach(id => {
         const hightlightedTag = document.getElementById(id);
         hightlightedTag.classList.add('highlight');

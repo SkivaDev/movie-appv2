@@ -114,7 +114,7 @@ function MovieGrid(props) {
       return [...new Set([...prevItems, ...response.results])]
     })
     setPage(parseInt(page + 1));
-    setHasMore(response.results.lenght > 0);
+    setHasMore(response.results.length > 0);
     setLoading(false);
   }
 
@@ -169,7 +169,12 @@ function MovieGrid(props) {
       setPaginationMode("infinite scroll")
     }
   }
-  window.addEventListener("resize", changeScreenMode);
+
+  useEffect(() => {
+    changeScreenMode();
+    window.addEventListener("resize", changeScreenMode);
+    return () => window.removeEventListener("resize", changeScreenMode);
+  }, []);
 
   const handlePagination = (newPage) => {
     setPage(parseInt(newPage))
@@ -253,13 +258,12 @@ function MovieGrid(props) {
                 siblingCount={4}
                 page={page}
                 onChange={
-                  (event) => {
-                    const newPage = event.target.innerText;
+                  (event, newPage) => {
                     handlePagination(newPage);
                     window.scrollTo({
                       top: 0,
                       behavior: 'smooth',
-                          });
+                    });
                   }
                 }
               />
