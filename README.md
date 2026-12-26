@@ -1,70 +1,47 @@
-# Getting Started with Create React App
+# MovieApp
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Aplicación web para descubrir películas: tendencias, populares, próximos estrenos, búsqueda y tráilers. Los datos vienen de la API de [TMDB](https://www.themoviedb.org/).
 
-## Available Scripts
+**[Ver demo](https://skivadev.github.io/movie-appv2/)**
 
-In the project directory, you can run:
+![Inicio](.github/capturas/inicio.jpg)
 
-### `npm start`
+## Qué puedes hacer
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Ver las películas en tendencia, populares y por estrenarse.
+- Filtrar por género y buscar por nombre.
+- Abrir la ficha de cada película con puntuación, duración, sinopsis y tráiler.
+- Cambiar el idioma entre español e inglés. La app recuerda tu elección.
+- Navegar con paginación en pantallas grandes y con scroll infinito en móviles y tablets.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+| Categorías | Detalle de película |
+| --- | --- |
+| ![Categorías](.github/capturas/categorias.jpg) | ![Detalle](.github/capturas/detalle.jpg) |
 
-### `npm test`
+## Tecnologías
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+React 18, React Router, Axios, i18next, Sass, Material UI y Swiper. Publicada en GitHub Pages.
 
-### `npm run build`
+## Ejecutarla en local
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+1. Clona el repositorio e instala las dependencias:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+   ```bash
+   git clone https://github.com/SkivaDev/movie-appv2
+   cd movie-appv2
+   npm install
+   ```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+2. Copia `.env.example` como `.env` y pon tu **API Key** de TMDB (la corta, no el "Read Access Token").
 
-### `npm run eject`
+3. Inicia la aplicación:
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+   ```bash
+   npm start
+   ```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+   En Windows abre en `http://localhost:3006`; en otros sistemas, en `http://localhost:3000`.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+---
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Este producto usa la API de TMDB, pero no está avalado ni certificado por TMDB.
